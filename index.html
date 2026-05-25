@@ -1,0 +1,2146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Guía Interactiva · 1.3 Ágiles y Quick Wins · IEFPI</title>
+<meta name="description" content="Guía interactiva del Subtema 1.3 del Módulo 5 Unidad 1 del Diplomado 023-26 IEFPI: Metodologías ágiles y quick wins en proyectos BI." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --azul: #1F4E79;
+  --azul-dk: #0F2A55;
+  --azul-deep: #081B3D;
+  --mid: #2E75B6;
+  --ltblue: #D5E3F0;
+  --cream: #EBF3FA;
+  --paper: #F4EEE2;
+  --paper-warm: #F8F2E4;
+  --green: #E2EFDA;
+  --green-dk: #385723;
+  --green-deep: #1F3D14;
+  --amber: #FFF2CC;
+  --amber-dk: #B5641E;
+  --amber-deep: #7A4310;
+  --red-bg: #FCE4DC;
+  --red-dk: #9C2B22;
+  --accent: #C8923D;
+  --accent-dk: #A06E1F;
+  --grey: #5F5E5A;
+  --border: #BDD0E0;
+  --purple: #5B4A8A;
+  --purple-bg: #ECE5F5;
+  --ink: #1A1B1E;
+  --ink-soft: #4A4D55;
+  --white: #FFFFFF;
+  --max-w: 1180px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter Tight', system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 10%, rgba(31, 78, 121, 0.04) 0%, transparent 50%),
+    radial-gradient(circle at 85% 30%, rgba(200, 146, 61, 0.04) 0%, transparent 45%),
+    radial-gradient(circle at 50% 80%, rgba(31, 78, 121, 0.03) 0%, transparent 55%),
+    #FAFAF7;
+  background-attachment: fixed;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* TOPBAR */
+.topbar {
+  background: linear-gradient(135deg, var(--azul-dk) 0%, var(--azul-deep) 100%);
+  color: var(--white);
+  padding: 14px 0;
+  border-bottom: 3px solid var(--accent);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 16px rgba(15, 42, 85, 0.15);
+}
+.topbar-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.topbar-brand { display: flex; align-items: center; gap: 14px; }
+.topbar-logo { height: 38px; width: auto; background: var(--white); padding: 4px 8px; border-radius: 4px; }
+.topbar-text { display: flex; flex-direction: column; line-height: 1.2; }
+.topbar-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.topbar-title { font-family: 'Inter Tight', sans-serif; font-size: 14px; font-weight: 600; color: var(--white); }
+.topbar-cta { display: flex; gap: 16px; font-size: 13px; }
+.topbar-cta a {
+  color: var(--ltblue);
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+.topbar-cta a:hover { background: rgba(255, 255, 255, 0.1); color: var(--white); }
+.topbar-cta a.primary { background: var(--accent); color: var(--azul-dk); font-weight: 600; }
+.topbar-cta a.primary:hover { background: #D9A655; color: var(--azul-deep); }
+
+/* HERO */
+.hero {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 80px 32px 56px;
+  position: relative;
+}
+.hero::before {
+  content: "1.3";
+  position: absolute;
+  top: 40px;
+  right: 32px;
+  font-family: 'Fraunces', serif;
+  font-size: 280px;
+  font-weight: 300;
+  color: var(--azul-dk);
+  opacity: 0.04;
+  line-height: 1;
+  pointer-events: none;
+  letter-spacing: -0.05em;
+}
+.hero-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  color: var(--accent-dk);
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.hero-eyebrow::after { content: ""; flex: 0 0 80px; height: 1px; background: var(--accent); }
+.hero-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: clamp(40px, 6vw, 68px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--azul-dk);
+  margin-bottom: 28px;
+  max-width: 920px;
+}
+.hero-title em { font-style: italic; font-weight: 400; color: var(--accent-dk); }
+.hero-lead {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  max-width: 760px;
+  letter-spacing: -0.005em;
+}
+.hero-meta {
+  display: flex;
+  gap: 32px;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.hero-meta-item { display: flex; flex-direction: column; gap: 4px; }
+.hero-meta-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.hero-meta-value { font-family: 'Inter Tight', sans-serif; font-size: 15px; font-weight: 600; color: var(--azul-dk); }
+
+/* LAYOUT */
+.main {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 32px 80px;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 64px;
+  align-items: start;
+}
+.sidenav { position: sticky; top: 100px; padding-top: 32px; }
+.sidenav-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--accent-dk);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+.sidenav-list { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.sidenav-list a {
+  display: block;
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  text-decoration: none;
+  padding: 6px 12px;
+  border-left: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+.sidenav-list a:hover { color: var(--azul-dk); border-left-color: var(--accent); background: rgba(200, 146, 61, 0.05); }
+.sidenav-list a.active { color: var(--azul-dk); border-left-color: var(--azul-dk); font-weight: 600; }
+@media (max-width: 900px) {
+  .main { grid-template-columns: 1fr; }
+  .sidenav { display: none; }
+}
+
+.section { margin-bottom: 80px; scroll-margin-top: 100px; }
+.section-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--accent-dk);
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-eyebrow::before { content: ""; display: inline-block; width: 28px; height: 1px; background: var(--accent); }
+.section-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--azul-dk);
+  margin-bottom: 12px;
+}
+.section-lead {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(17px, 1.8vw, 20px);
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  max-width: 720px;
+  margin-bottom: 32px;
+  letter-spacing: -0.005em;
+}
+h3.subsection {
+  font-family: 'Fraunces', serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--azul-dk);
+  margin-top: 40px;
+  margin-bottom: 14px;
+  letter-spacing: -0.015em;
+}
+h4.minor {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--azul-dk);
+  margin-top: 24px;
+  margin-bottom: 10px;
+  letter-spacing: -0.005em;
+}
+p { margin-bottom: 16px; text-align: justify; hyphens: auto; }
+p strong { color: var(--azul-dk); font-weight: 600; }
+em.accent { color: var(--accent-dk); font-style: italic; font-weight: 500; }
+ul, ol { margin: 0 0 20px 24px; }
+ul li, ol li { margin-bottom: 8px; line-height: 1.6; }
+ul li::marker { color: var(--accent); }
+
+/* CAJAS */
+.callout, .concept, .note, .warn, .error {
+  padding: 22px 28px;
+  margin: 24px 0;
+  border-radius: 0 6px 6px 0;
+}
+.callout { background: var(--paper); border-left: 5px solid var(--accent); }
+.concept { background: var(--ltblue); border-left: 5px solid var(--azul); }
+.note { background: var(--green); border-left: 5px solid var(--green-dk); }
+.warn { background: var(--amber); border-left: 5px solid var(--amber-dk); }
+.error { background: var(--red-bg); border-left: 5px solid var(--red-dk); }
+.callout-title { font-family: 'Inter Tight', sans-serif; font-size: 14px; font-weight: 700; color: var(--azul-dk); letter-spacing: 0.01em; margin-bottom: 10px; }
+.concept .callout-title { color: var(--azul-deep); }
+.note .callout-title { color: var(--green-deep); }
+.warn .callout-title { color: var(--amber-deep); }
+.error .callout-title { color: var(--red-dk); }
+.callout p, .concept p, .note p, .warn p, .error p { margin-bottom: 10px; }
+.callout p:last-child, .concept p:last-child, .note p:last-child, .warn p:last-child, .error p:last-child { margin-bottom: 0; }
+
+/* TABLAS */
+.tbl-wrap { overflow-x: auto; margin: 24px 0; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background: var(--white);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+thead th {
+  background: var(--azul-dk);
+  color: var(--white);
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 600;
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+tbody td { padding: 12px 16px; border-bottom: 1px solid var(--border); vertical-align: top; }
+tbody tr:nth-child(even) { background: var(--paper-warm); }
+tbody tr:last-child td { border-bottom: none; }
+td strong { color: var(--azul-dk); }
+td code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  background: var(--cream);
+  padding: 1px 6px;
+  border-radius: 3px;
+  color: var(--azul-deep);
+}
+
+/* BIG NUMBER */
+.bignum {
+  background: linear-gradient(135deg, var(--azul-dk) 0%, var(--azul-deep) 100%);
+  color: var(--white);
+  padding: 32px;
+  border-radius: 8px;
+  margin: 24px 0;
+  text-align: center;
+  border-left: 5px solid var(--accent);
+}
+.bignum-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+.bignum-value { font-family: 'Fraunces', serif; font-size: 64px; font-weight: 600; color: var(--white); letter-spacing: -0.02em; line-height: 1; margin-bottom: 10px; }
+.bignum-context { font-family: 'Inter Tight', sans-serif; font-size: 14px; color: var(--ltblue); }
+
+/* ═══ WATERFALL VS AGILE COMPARATIVA ═══ */
+.compare-wa {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 28px 0;
+}
+@media (max-width: 700px) { .compare-wa { grid-template-columns: 1fr; } }
+.compare-wa-card {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 22px 24px;
+  position: relative;
+}
+.compare-wa-card.left { border-color: var(--red-dk); }
+.compare-wa-card.right { border-color: var(--green-dk); }
+.compare-wa-badge {
+  position: absolute;
+  top: -10px;
+  left: 18px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 3px;
+}
+.compare-wa-card.left .compare-wa-badge { background: var(--red-dk); color: var(--white); }
+.compare-wa-card.right .compare-wa-badge { background: var(--green-dk); color: var(--white); }
+.compare-wa-card h4 {
+  font-family: 'Fraunces', serif;
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--azul-dk);
+  margin: 6px 0 12px 0;
+  letter-spacing: -0.015em;
+}
+.compare-wa-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--paper);
+  font-size: 13.5px;
+}
+.compare-wa-row:last-child { border-bottom: none; }
+.compare-wa-row strong {
+  color: var(--azul-dk);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+/* ═══ SPRINT TIMELINE (2 SEMANAS) ═══ */
+.sprint-timeline {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px 22px;
+  margin: 28px 0;
+  box-shadow: 0 2px 8px rgba(15,42,85,0.05);
+  overflow-x: auto;
+}
+.sprint-timeline-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-dk);
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.sprint-grid {
+  display: grid;
+  grid-template-columns: 90px repeat(10, 1fr);
+  gap: 4px;
+  align-items: stretch;
+  min-width: 800px;
+}
+.sprint-row-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--azul-dk);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  padding-right: 8px;
+}
+.sprint-day-cell {
+  background: var(--paper);
+  border-radius: 4px;
+  padding: 8px 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  text-align: center;
+  color: var(--azul-dk);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.sprint-day-cell.weekend { background: var(--cream); opacity: 0.6; }
+.sprint-day-cell.ceremony { background: var(--accent); color: var(--azul-dk); font-weight: 700; }
+.sprint-day-cell.work-task { background: var(--ltblue); color: var(--azul-deep); }
+.sprint-day-cell.work-task-key { background: var(--azul-dk); color: var(--accent); font-weight: 700; }
+.sprint-day-cell.qa { background: var(--green); color: var(--green-deep); }
+.sprint-day-cell.demo { background: var(--accent-dk); color: var(--white); font-weight: 700; }
+.sprint-day-cell.review { background: var(--purple); color: var(--white); font-weight: 700; }
+
+/* ═══ V-U-D REGLA QUICK WIN ═══ */
+.vud-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 28px 0;
+}
+@media (max-width: 700px) { .vud-grid { grid-template-columns: 1fr; } }
+.vud-card {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 20px 22px;
+  text-align: center;
+  transition: all 0.2s ease;
+  border-top: 4px solid var(--accent);
+}
+.vud-card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(200,146,61,0.12); }
+.vud-letter {
+  font-family: 'Fraunces', serif;
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--accent-dk);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.vud-name {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--azul-dk);
+  margin-bottom: 10px;
+  letter-spacing: -0.005em;
+}
+.vud-question {
+  font-style: italic;
+  font-size: 13px;
+  color: var(--accent-dk);
+  margin-bottom: 8px;
+}
+.vud-desc {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  text-align: left;
+}
+.vud-desc strong { color: var(--azul-dk); }
+
+/* ═══ MoSCoW CARDS ═══ */
+.moscow-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 24px 0;
+}
+@media (max-width: 900px) { .moscow-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 500px) { .moscow-grid { grid-template-columns: 1fr; } }
+.moscow-card {
+  background: var(--white);
+  border-radius: 8px;
+  padding: 18px 18px;
+  color: var(--white);
+  position: relative;
+  transition: all 0.2s ease;
+}
+.moscow-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.10); }
+.moscow-card.m { background: linear-gradient(135deg, var(--red-dk) 0%, #6F1E18 100%); }
+.moscow-card.s { background: linear-gradient(135deg, var(--accent-dk) 0%, var(--accent) 100%); color: var(--azul-dk); }
+.moscow-card.c { background: linear-gradient(135deg, var(--azul) 0%, var(--azul-dk) 100%); }
+.moscow-card.w { background: linear-gradient(135deg, var(--grey) 0%, #44423E 100%); }
+.moscow-letter {
+  font-family: 'Fraunces', serif;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.moscow-name {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  opacity: 0.95;
+}
+.moscow-desc { font-size: 12.5px; line-height: 1.5; opacity: 0.95; }
+
+/* ═══ CEREMONIAS SCRUM (4 cards) ═══ */
+.ceremonies-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin: 28px 0;
+}
+@media (max-width: 700px) { .ceremonies-grid { grid-template-columns: 1fr; } }
+.ceremony-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+.ceremony-card:hover { border-color: var(--accent); box-shadow: 0 4px 16px rgba(200,146,61,0.10); }
+.ceremony-header {
+  background: linear-gradient(135deg, var(--azul-dk), var(--azul-deep));
+  color: var(--white);
+  padding: 14px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.ceremony-name {
+  font-family: 'Fraunces', serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.ceremony-time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  font-weight: 700;
+  padding: 4px 10px;
+  background: rgba(200, 146, 61, 0.12);
+  border-radius: 3px;
+}
+.ceremony-body { padding: 18px 24px; }
+.ceremony-body-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-dk);
+  font-weight: 700;
+  margin-bottom: 4px;
+  margin-top: 12px;
+}
+.ceremony-body-label:first-child { margin-top: 0; }
+.ceremony-body-text { font-size: 13px; line-height: 1.55; color: var(--ink); }
+.ceremony-body-text strong { color: var(--azul-dk); }
+
+/* ═══ EJERCICIOS ═══ */
+.exercise {
+  background: var(--white);
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  padding: 28px 32px;
+  margin: 32px 0;
+  position: relative;
+  box-shadow: 0 4px 24px rgba(200, 146, 61, 0.08);
+}
+.exercise::before {
+  content: "EJERCICIO";
+  position: absolute;
+  top: -12px;
+  left: 24px;
+  background: var(--accent);
+  color: var(--azul-dk);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  padding: 4px 14px;
+  border-radius: 3px;
+}
+.exercise-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--accent-dk);
+  letter-spacing: 0.16em;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.exercise-title {
+  font-family: 'Fraunces', serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--azul-dk);
+  margin-bottom: 14px;
+  letter-spacing: -0.015em;
+}
+.exercise-instructions {
+  background: var(--cream);
+  border-left: 3px solid var(--azul);
+  padding: 14px 18px;
+  border-radius: 0 4px 4px 0;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+.exercise-instructions strong { color: var(--azul-dk); }
+.exercise-actions { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+.btn {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  transition: all 0.2s ease;
+}
+.btn-primary { background: var(--azul-dk); color: var(--white); }
+.btn-primary:hover { background: var(--azul-deep); transform: translateY(-1px); }
+.btn-secondary { background: var(--accent); color: var(--azul-dk); }
+.btn-secondary:hover { background: #D9A655; }
+.btn-ghost { background: transparent; color: var(--azul-dk); border: 1.5px solid var(--border); }
+.btn-ghost:hover { background: var(--paper); border-color: var(--azul); }
+.feedback-box { margin-top: 16px; padding: 16px 20px; border-radius: 6px; font-size: 14px; display: none; }
+.feedback-box.show { display: block; animation: slideIn 0.3s ease; }
+.feedback-box.success { background: var(--green); border-left: 4px solid var(--green-dk); color: var(--green-deep); }
+.feedback-box.warning { background: var(--amber); border-left: 4px solid var(--amber-dk); color: var(--amber-deep); }
+.feedback-box.info { background: var(--ltblue); border-left: 4px solid var(--azul); color: var(--azul-deep); }
+.feedback-box.danger { background: var(--red-bg); border-left: 4px solid var(--red-dk); color: var(--red-dk); }
+@keyframes slideIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ═══ EJERCICIO 1: DISEÑADOR DE SPRINT 1 ═══ */
+.sprint-planner {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 22px;
+  margin: 14px 0;
+  overflow-x: auto;
+}
+.sprint-goal-input {
+  width: 100%;
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 12px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 5px;
+  background: var(--paper-warm);
+  color: var(--azul-dk);
+  margin-bottom: 16px;
+}
+.sprint-goal-input:focus { outline: none; border-color: var(--accent); background: var(--white); }
+.sprint-goal-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-dk);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.backlog-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 700px;
+}
+.backlog-table thead th {
+  background: var(--azul-dk);
+  color: var(--white);
+  padding: 10px 8px;
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-align: left;
+}
+.backlog-table thead th:first-child { padding-left: 14px; }
+.backlog-table tbody td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.backlog-table tbody td:first-child { padding-left: 14px; }
+.backlog-table tbody tr:nth-child(even) td { background: var(--paper-warm); }
+.backlog-table input, .backlog-table select {
+  width: 100%;
+  border: 1px solid transparent;
+  padding: 6px 8px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  border-radius: 3px;
+}
+.backlog-table input:focus, .backlog-table select:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--paper-warm);
+}
+.backlog-table .pts-input {
+  width: 60px;
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  color: var(--azul-dk);
+}
+.backlog-table .moscow-select {
+  width: 90px;
+  font-weight: 600;
+}
+.backlog-table .qw-select {
+  width: 70px;
+  text-align: center;
+}
+.backlog-icon-btn { background: none; border: none; color: var(--red-dk); cursor: pointer; padding: 4px 8px; font-size: 14px; }
+.backlog-icon-btn:hover { background: var(--red-bg); border-radius: 3px; }
+
+.sprint-velocity {
+  margin-top: 16px;
+  padding: 14px 18px;
+  background: var(--paper);
+  border-radius: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.velocity-stat { display: flex; flex-direction: column; gap: 2px; }
+.velocity-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+.velocity-value {
+  font-family: 'Fraunces', serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--azul-dk);
+  letter-spacing: -0.015em;
+}
+.velocity-value.over { color: var(--red-dk); }
+.velocity-value.warn { color: var(--amber-dk); }
+.velocity-value.ok { color: var(--green-dk); }
+
+/* ═══ EJERCICIO 2: AUDITOR QUICK WIN ═══ */
+.qw-audit-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 22px 26px;
+  margin: 14px 0;
+}
+.qw-input {
+  width: 100%;
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 14px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 5px;
+  background: var(--paper-warm);
+  color: var(--ink);
+  margin-bottom: 16px;
+  min-height: 80px;
+  resize: vertical;
+}
+.qw-input:focus { outline: none; border-color: var(--accent); background: var(--white); }
+.qw-criteria-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  margin: 12px 0;
+}
+@media (max-width: 700px) { .qw-criteria-grid { grid-template-columns: 1fr; } }
+.qw-criterion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--paper-warm);
+  border-radius: 4px;
+  font-size: 13px;
+  border-left: 3px solid var(--border);
+}
+.qw-criterion.pass { background: var(--green); border-left-color: var(--green-dk); color: var(--green-deep); }
+.qw-criterion.fail { background: var(--red-bg); border-left-color: var(--red-dk); color: var(--red-dk); }
+.qw-criterion-letter {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 700;
+  width: 24px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.qw-criterion-text { flex: 1; }
+.qw-criterion-text strong { font-weight: 700; }
+.qw-criterion-result {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+/* ═══ EJERCICIO 3: DAILY STANDUP SIMULATOR ═══ */
+.standup-block {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 22px 26px;
+  margin: 14px 0;
+}
+.standup-question {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--paper);
+}
+.standup-question:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+.standup-q-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--accent-dk);
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.standup-q-text {
+  font-family: 'Fraunces', serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--azul-dk);
+  letter-spacing: -0.01em;
+  margin-bottom: 6px;
+}
+.standup-q-hint {
+  font-style: italic;
+  font-size: 12.5px;
+  color: var(--accent-dk);
+  margin-bottom: 10px;
+}
+.standup-input {
+  width: 100%;
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 14px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 5px;
+  background: var(--paper-warm);
+  color: var(--ink);
+  min-height: 56px;
+  resize: vertical;
+}
+.standup-input:focus { outline: none; border-color: var(--accent); background: var(--white); }
+
+/* FOOTER */
+.footer {
+  background: var(--azul-deep);
+  color: var(--ltblue);
+  padding: 56px 0 32px;
+  border-top: 4px solid var(--accent);
+}
+.footer-inner { max-width: var(--max-w); margin: 0 auto; padding: 0 32px; }
+.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 48px; margin-bottom: 40px; }
+@media (max-width: 700px) { .footer-grid { grid-template-columns: 1fr; gap: 32px; } }
+.footer-brand-row { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+.footer-logo { height: 56px; background: var(--white); padding: 8px 14px; border-radius: 6px; }
+.footer-brand-text { display: flex; flex-direction: column; }
+.footer-brand-name {
+  font-family: 'Fraunces', serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--white);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.footer-brand-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+.footer-desc { font-size: 13.5px; color: var(--ltblue); opacity: 0.85; line-height: 1.6; max-width: 360px; }
+.footer-section h4 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+.footer-section ul { list-style: none; margin: 0; padding: 0; }
+.footer-section li { margin-bottom: 8px; }
+.footer-section a { color: var(--ltblue); text-decoration: none; font-size: 13.5px; transition: color 0.2s ease; }
+.footer-section a:hover { color: var(--accent); }
+.footer-bottom {
+  border-top: 1px solid rgba(213, 227, 240, 0.15);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--ltblue);
+  opacity: 0.7;
+}
+.footer-bottom a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.footer-bottom a:hover { text-decoration: underline; }
+
+::selection { background: var(--accent); color: var(--azul-dk); }
+
+@media (max-width: 700px) {
+  .hero { padding: 56px 24px 40px; }
+  .hero::before { font-size: 180px; top: 60px; }
+  .main { padding: 0 24px 60px; }
+  .section { margin-bottom: 56px; }
+  .callout, .concept, .note, .warn, .error { padding: 18px 20px; }
+  .exercise { padding: 24px 20px; }
+  .topbar-cta a:not(.primary) { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-brand">
+      <img class="topbar-logo" id="topbar-logo" alt="IEFPI" />
+      <div class="topbar-text">
+        <span class="topbar-eyebrow">Diplomado 023-26 · M5 · U1</span>
+        <span class="topbar-title">Guía Interactiva 1.3 · Ágiles y Quick Wins</span>
+      </div>
+    </div>
+    <div class="topbar-cta">
+      <a href="https://www.iefpi.com.mx" target="_blank" rel="noopener">iefpi.com.mx</a>
+      <a href="https://www.iefpi.com.mx" target="_blank" rel="noopener" class="primary">Inscríbete</a>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Módulo 5 · Unidad 1 · Subtema 1.3</div>
+  <h1 class="hero-title">Metodologías <em>ágiles</em> y quick wins en BI</h1>
+  <p class="hero-lead">
+    Cómo diseñar el primer sprint de un proyecto BI con disciplina ágil, identificando al menos dos quick wins concretos y medibles que generen credibilidad en las primeras dos semanas.
+  </p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <span class="hero-meta-label">Docente titular</span>
+      <span class="hero-meta-value">Mtro. José Luis Flores Compadre</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="hero-meta-label">Semana</span>
+      <span class="hero-meta-value">13 · 13 de agosto de 2026</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="hero-meta-label">Caso conductor</span>
+      <span class="hero-meta-value">Brillaq Cosmetics</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="hero-meta-label">Tiempo estimado</span>
+      <span class="hero-meta-value">90 min asíncrono + 120 min Sync</span>
+    </div>
+  </div>
+</section>
+
+<div class="main">
+
+  <!-- SIDEBAR -->
+  <aside class="sidenav">
+    <div class="sidenav-title">En esta guía</div>
+    <ul class="sidenav-list" id="sidenav">
+      <li><a href="#detonadora" class="active">Pregunta detonadora</a></li>
+      <li><a href="#por-que">Por qué Waterfall mata BI</a></li>
+      <li><a href="#scrum-kanban">Scrum vs Kanban en BI</a></li>
+      <li><a href="#sprint-1">Anatomía del Sprint 1</a></li>
+      <li><a href="#timeline">Timeline 2 semanas</a></li>
+      <li><a href="#quick-wins">La regla V-U-D del Quick Win</a></li>
+      <li><a href="#moscow">Priorización MoSCoW</a></li>
+      <li><a href="#ceremonias">Ceremonias adaptadas</a></li>
+      <li><a href="#brillaq">Caso Brillaq · Sprint 1</a></li>
+      <li><a href="#ejercicio-1">Ejercicio 1 · Diseñador Sprint</a></li>
+      <li><a href="#ejercicio-2">Ejercicio 2 · Auditor Quick Win</a></li>
+      <li><a href="#ejercicio-3">Ejercicio 3 · Daily Standup</a></li>
+      <li><a href="#errores">Errores comunes</a></li>
+      <li><a href="#sintesis">Síntesis</a></li>
+    </ul>
+  </aside>
+
+  <article>
+
+    <!-- ───── DETONADORA ───── -->
+    <section id="detonadora" class="section">
+      <div class="section-eyebrow">Punto de partida</div>
+      <h2 class="section-title">La pregunta detonadora</h2>
+      <div class="callout">
+        <div class="callout-title">Lunes 9:30 a.m. · Kick-off del proyecto Brillaq</div>
+        <p>Cinco personas alrededor de la mesa: tú como BI Lead, el CFO sponsor, el Gerente de Finanzas, el Director Comercial y el contratista que llevará el proyecto. El CFO mira tu Gantt de seis meses y hace la pregunta que más te va a doler:</p>
+        <p style="font-style: italic; color: var(--azul-dk); padding-left: 18px; border-left: 3px solid var(--accent); margin: 14px 0;">«Seis meses para ver el primer dashboard funcionando me parece eterno. <strong>¿Qué me vas a entregar en las primeras dos semanas?</strong> Necesito algo que pueda mostrar al Director General en la próxima junta — algo concreto que demuestre que esto va a funcionar.»</p>
+        <p>Hay dos respuestas posibles, y son la diferencia entre tener presupuesto para el mes 3 o tener una junta incómoda donde se cancela el proyecto.</p>
+        <p><strong style="color: var(--red-dk);">Versión A · el analista junior:</strong> <em>«Director, las primeras dos semanas son de descubrimiento y modelado, no podemos prometer un dashboard hasta el mes 2 cuando estén listas las fuentes...»</em>. El CFO asiente educadamente. Pierde el interés. El presupuesto se evalúa de nuevo el mes 3 y se reduce.</p>
+        <p><strong style="color: var(--green-deep);">Versión B · el BI Lead:</strong> <em>«Director, en exactamente diez días hábiles le entrego dos quick wins: (1) un reporte semanal automatizado del top 10 SKUs por margen, con los datos que ya están en su ERP — esto reemplaza el Excel que el equipo arma cada lunes en tres horas; (2) una vista limpia de comisiones de Marketplace por mes, ya conectada y refrescable. Ambas son funcionales, demostrables al Director General, y nos permiten validar las fuentes mientras avanzamos hacia el dashboard maestro.»</em>. Esa es la conversación que asegura el proyecto.</p>
+        <p>La diferencia no es talento. Es <strong>dominio de Sprint 1 y de la regla del Quick Win</strong>. Esta guía te entrena para dar la segunda respuesta.</p>
+      </div>
+    </section>
+
+    <!-- ───── POR QUÉ WATERFALL MATA BI ───── -->
+    <section id="por-que" class="section">
+      <div class="section-eyebrow">1.3.1</div>
+      <h2 class="section-title">Por qué Waterfall mata los proyectos BI medianos</h2>
+
+      <p>El modelo Waterfall —análisis completo → diseño completo → desarrollo completo → entrega final— funciona para construir un puente. Para construir un dashboard, es la <strong>receta para ser cancelado en el mes 4</strong>. La razón es estructural: los requisitos cambian más rápido de lo que se construye.</p>
+
+      <div class="bignum">
+        <div class="bignum-label">Dato de mercado</div>
+        <div class="bignum-value">64%</div>
+        <div class="bignum-context">de los proyectos BI gestionados con Waterfall en empresas medianas<br/>se cancelan o pierden financiamiento antes del primer release<br/>— Standish Group · CHAOS Report Data &amp; Analytics 2023</div>
+      </div>
+
+      <div class="compare-wa">
+        <div class="compare-wa-card left">
+          <span class="compare-wa-badge">Waterfall en BI</span>
+          <h4>Promete en 6 meses, no entrega antes</h4>
+          <div class="compare-wa-row"><strong>Primer entregable visible</strong>Mes 4–6 (release único)</div>
+          <div class="compare-wa-row"><strong>Validación con usuario</strong>Solo al final · todo o nada</div>
+          <div class="compare-wa-row"><strong>Cambios de alcance</strong>Caros · requieren control de cambios formal</div>
+          <div class="compare-wa-row"><strong>Riesgo de cancelación</strong>Alto: 64% no llegan al primer release</div>
+          <div class="compare-wa-row"><strong>Credibilidad ante sponsor</strong>Apuesta única · si falla, fin del proyecto</div>
+        </div>
+        <div class="compare-wa-card right">
+          <span class="compare-wa-badge">Ágil en BI</span>
+          <h4>Entrega valor cada 2 semanas</h4>
+          <div class="compare-wa-row"><strong>Primer entregable visible</strong>Sprint 1 · 10 días hábiles</div>
+          <div class="compare-wa-row"><strong>Validación con usuario</strong>Cada 2 semanas · iterativa</div>
+          <div class="compare-wa-row"><strong>Cambios de alcance</strong>Esperados · se replanifican en cada sprint</div>
+          <div class="compare-wa-row"><strong>Riesgo de cancelación</strong>Mucho menor: hay valor entregable desde sprint 1</div>
+          <div class="compare-wa-row"><strong>Credibilidad ante sponsor</strong>Se construye sprint a sprint · acumulativa</div>
+        </div>
+      </div>
+
+      <div class="concept">
+        <div class="callout-title">El verdadero argumento contra Waterfall en BI</div>
+        <p>No es teoría — es un cálculo de probabilidad. <strong>Cada mes sin entregable visible es un mes en el que el sponsor puede perder interés, cambiar de prioridad o irse de la empresa</strong>. Si tu proyecto depende de que el mismo sponsor siga ahí durante seis meses, estás apostando a que nada cambia en su contexto político por medio año. <em>Eso casi nunca es cierto en empresas medianas mexicanas.</em></p>
+      </div>
+    </section>
+
+    <!-- ───── SCRUM VS KANBAN ───── -->
+    <section id="scrum-kanban" class="section">
+      <div class="section-eyebrow">1.3.2</div>
+      <h2 class="section-title">Scrum vs Kanban · cuál usar en BI mediano</h2>
+      <p class="section-lead">Hay dos marcos ágiles dominantes. No son intercambiables — sirven a problemas distintos. <strong>Para proyectos BI medianos, casi siempre la respuesta es Scrum con elementos de Kanban</strong>.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 22%">Dimensión</th>
+              <th style="width: 39%">Scrum</th>
+              <th>Kanban</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Cadencia</strong></td>
+              <td>Sprints fijos · típicamente 2 semanas</td>
+              <td>Flujo continuo · sin sprints</td>
+            </tr>
+            <tr>
+              <td><strong>Planeación</strong></td>
+              <td>Sprint Planning al inicio de cada sprint</td>
+              <td>Replanificación al desbloquearse capacidad</td>
+            </tr>
+            <tr>
+              <td><strong>Compromiso</strong></td>
+              <td>El equipo se compromete a un alcance de sprint</td>
+              <td>El equipo limita WIP, no compromete fecha</td>
+            </tr>
+            <tr>
+              <td><strong>Ceremonias</strong></td>
+              <td>Planning · Daily · Review · Retro</td>
+              <td>Solo Daily + Review periódica</td>
+            </tr>
+            <tr>
+              <td><strong>Ideal para</strong></td>
+              <td><strong>Proyectos nuevos con metas claras y stakeholders activos</strong></td>
+              <td>Operación continua, mantenimiento, soporte</td>
+            </tr>
+            <tr>
+              <td><strong>Riesgo dominante</strong></td>
+              <td>Sprints sobrecargados · velocidad inconsistente</td>
+              <td>Falta de hitos visibles · trabajo eterno</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <div class="callout-title">La regla pragmática para BI mediano</div>
+        <p>Para el <strong>build inicial</strong> del proyecto BI (los primeros 3–6 meses hasta tener el dashboard productivo), <strong>usa Scrum con sprints de 2 semanas</strong>. La cadencia fija obliga a entregar valor visible y mantiene al sponsor enganchado. Para la <strong>fase de mantenimiento y mejoras incrementales</strong> (después del primer release), considera transicionar a Kanban — la operación continua se ajusta mejor a un flujo sin sprints. <em>No empieces con Kanban: la falta de hitos te dejará sin credibilidad ante el sponsor en el primer mes.</em></p>
+      </div>
+    </section>
+
+    <!-- ───── ANATOMÍA DEL SPRINT 1 ───── -->
+    <section id="sprint-1" class="section">
+      <div class="section-eyebrow">1.3.3</div>
+      <h2 class="section-title">Anatomía del Sprint 1 · diez días hábiles que definen el proyecto</h2>
+      <p class="section-lead">El primer sprint es el más importante del proyecto entero. No por las features que entrega, sino porque <strong>establece la credibilidad</strong> con la que vas a operar todo el resto del tiempo. Si Sprint 1 falla, el proyecto camina cojo el resto de su vida.</p>
+
+      <h3 class="subsection">Las cinco metas no negociables del Sprint 1</h3>
+
+      <ol>
+        <li><strong>Entregar al menos dos quick wins funcionales y demostrables.</strong> No mockups, no prototipos — entregables reales que el sponsor pueda mostrar al Director General.</li>
+        <li><strong>Validar las fuentes de datos críticas.</strong> Confirmar que existen, que se pueden conectar, que tienen la calidad mínima necesaria.</li>
+        <li><strong>Establecer la cadencia operativa.</strong> Daily standup funcionando, sprint review programado, retro agendada. La maquinaria ágil arranca aquí.</li>
+        <li><strong>Identificar bloqueadores tempranos.</strong> Mejor descubrir en la semana 1 que el ERP no tiene API que descubrirlo en el mes 3.</li>
+        <li><strong>Generar el primer artefacto de gobernanza.</strong> Charter firmado, RACI básico acordado, definiciones iniciales aprobadas por el dueño de datos.</li>
+      </ol>
+
+      <div class="warn">
+        <div class="callout-title">El error más caro del Sprint 1</div>
+        <p>Dedicar las dos primeras semanas exclusivamente a <strong>«descubrimiento»</strong> sin ningún entregable demostrable. El analista junior cree que «el descubrimiento» justifica no entregar nada visible. <em>El sponsor no compró descubrimiento — compró soluciones</em>. El descubrimiento se hace <strong>al mismo tiempo</strong> que se entregan los quick wins. Es trabajo en paralelo, no secuencial.</p>
+      </div>
+    </section>
+
+    <!-- ───── TIMELINE ───── -->
+    <section id="timeline" class="section">
+      <div class="section-eyebrow">1.3.4</div>
+      <h2 class="section-title">Timeline operativa · cómo se ve un Sprint 1 que funciona</h2>
+      <p>Esta es la rejilla operativa del Sprint 1. Cada celda representa medio día (mañana o tarde). El equipo es pequeño: 1 BI Lead + 1 BI Analyst + el Data Steward que actúa como dueño de datos parcial.</p>
+
+      <div class="sprint-timeline">
+        <div class="sprint-timeline-title">Sprint 1 · Brillaq · 10 días hábiles · 2 semanas</div>
+        <div class="sprint-grid">
+          <div class="sprint-row-label">Semana</div>
+          <div class="sprint-day-cell">L1</div>
+          <div class="sprint-day-cell">M1</div>
+          <div class="sprint-day-cell">X1</div>
+          <div class="sprint-day-cell">J1</div>
+          <div class="sprint-day-cell">V1</div>
+          <div class="sprint-day-cell">L2</div>
+          <div class="sprint-day-cell">M2</div>
+          <div class="sprint-day-cell">X2</div>
+          <div class="sprint-day-cell">J2</div>
+          <div class="sprint-day-cell">V2</div>
+
+          <div class="sprint-row-label">Mañana</div>
+          <div class="sprint-day-cell ceremony">Plan</div>
+          <div class="sprint-day-cell work-task">Conec ERP</div>
+          <div class="sprint-day-cell work-task-key">QW 1</div>
+          <div class="sprint-day-cell work-task-key">QW 1</div>
+          <div class="sprint-day-cell qa">QA QW1</div>
+          <div class="sprint-day-cell work-task-key">QW 2</div>
+          <div class="sprint-day-cell work-task-key">QW 2</div>
+          <div class="sprint-day-cell work-task-key">QW 2</div>
+          <div class="sprint-day-cell qa">QA QW2</div>
+          <div class="sprint-day-cell demo">Demo</div>
+
+          <div class="sprint-row-label">Tarde</div>
+          <div class="sprint-day-cell ceremony">Plan</div>
+          <div class="sprint-day-cell work-task">Disc. fuentes</div>
+          <div class="sprint-day-cell work-task-key">QW 1</div>
+          <div class="sprint-day-cell work-task-key">QW 1</div>
+          <div class="sprint-day-cell work-task">Disc.</div>
+          <div class="sprint-day-cell work-task-key">QW 2</div>
+          <div class="sprint-day-cell work-task-key">QW 2</div>
+          <div class="sprint-day-cell work-task-key">QW 2</div>
+          <div class="sprint-day-cell work-task">Docs</div>
+          <div class="sprint-day-cell review">Retro</div>
+        </div>
+        <div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--ink-soft);">
+          <span style="display:inline-flex; align-items:center; gap:6px;"><span style="display:inline-block; width:14px; height:14px; background:var(--accent); border-radius:3px;"></span>Ceremonias (Planning, Demo, Retro)</span>
+          <span style="display:inline-flex; align-items:center; gap:6px;"><span style="display:inline-block; width:14px; height:14px; background:var(--azul-dk); border-radius:3px;"></span>Quick Win — construcción</span>
+          <span style="display:inline-flex; align-items:center; gap:6px;"><span style="display:inline-block; width:14px; height:14px; background:var(--ltblue); border-radius:3px;"></span>Discovery / conexión / docs</span>
+          <span style="display:inline-flex; align-items:center; gap:6px;"><span style="display:inline-block; width:14px; height:14px; background:var(--green); border-radius:3px;"></span>QA / validación con dueño</span>
+          <span style="display:inline-flex; align-items:center; gap:6px;"><span style="display:inline-block; width:14px; height:14px; background:var(--accent-dk); border-radius:3px;"></span>Sprint Review / Demo</span>
+        </div>
+      </div>
+
+      <div class="concept">
+        <div class="callout-title">Tres principios operativos que esta timeline revela</div>
+        <p><strong>(1) Discovery y construcción ocurren en paralelo.</strong> Las celdas azules de «discovery» y «conexión» están entremezcladas con las celdas «Quick Win» — no son fases secuenciales. El equipo descubre las fuentes <em>mientras</em> construye los entregables, no antes.</p>
+        <p><strong>(2) Cada Quick Win tiene su ventana de QA dedicada.</strong> Viernes 1 valida QW 1; Jueves 2 valida QW 2. <em>Sin QA dedicado, la demo del viernes se convierte en debugging en vivo frente al sponsor.</em></p>
+        <p><strong>(3) Sprint Review y Retro el mismo viernes.</strong> Demo en la mañana con stakeholders; retro en la tarde solo con el equipo. La retro es interna y honesta — la review es externa y celebratoria.</p>
+      </div>
+    </section>
+
+    <!-- ───── QUICK WINS V-U-D ───── -->
+    <section id="quick-wins" class="section">
+      <div class="section-eyebrow">1.3.5</div>
+      <h2 class="section-title">La regla V-U-D del Quick Win</h2>
+      <p class="section-lead">No cualquier entregable califica como Quick Win. Para que cuente políticamente —que es para lo que sirve un Quick Win— debe pasar <strong>tres criterios obligatorios</strong>: ser Visible, Útil y Demostrable.</p>
+
+      <div class="vud-grid">
+        <div class="vud-card">
+          <div class="vud-letter">V</div>
+          <div class="vud-name">Visible</div>
+          <div class="vud-question">¿Se puede ver?</div>
+          <div class="vud-desc">El sponsor puede <strong>mostrarlo en pantalla</strong> en una junta de directores. No es un proceso interno, no es código, no es un modelo abstracto. Tiene interfaz, gráficos o cifras presentables.</div>
+        </div>
+        <div class="vud-card">
+          <div class="vud-letter">U</div>
+          <div class="vud-name">Útil</div>
+          <div class="vud-question">¿Reemplaza algo manual?</div>
+          <div class="vud-desc">Sustituye un esfuerzo manual existente (Excel armado a mano, reporte hecho cada semana, consulta repetida). Genera <strong>ahorro medible</strong> de tiempo o reduce errores.</div>
+        </div>
+        <div class="vud-card">
+          <div class="vud-letter">D</div>
+          <div class="vud-name">Demostrable</div>
+          <div class="vud-question">¿Funciona ya, no en promesa?</div>
+          <div class="vud-desc">Funciona <strong>hoy, con datos reales</strong>, en producción o casi-producción. No es mockup, no es prototipo, no es «cuando esté listo». El sponsor lo puede usar este lunes.</div>
+        </div>
+      </div>
+
+      <div class="error">
+        <div class="callout-title">Los falsos Quick Wins más comunes</div>
+        <p><strong>(1) «El diseño del modelo dimensional»</strong> — no es V, no es U para el sponsor.</p>
+        <p><strong>(2) «Un mockup en Figma del dashboard final»</strong> — es V pero no es D (no funciona con datos reales).</p>
+        <p><strong>(3) «La documentación del proyecto»</strong> — no es V para el sponsor ni U para sus decisiones.</p>
+        <p><strong>(4) «Una nueva metodología de cálculo»</strong> — puede ser U pero no es V ni D para mostrar al Director General.</p>
+        <p>Estos son entregables internos válidos del Sprint 1, pero <strong>no se presentan como Quick Wins al sponsor</strong>. Si los nombras así, devalúas el término.</p>
+      </div>
+
+      <h3 class="subsection">Ejemplos de Quick Wins reales para BI mediano</h3>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th style="width: 30%">Quick Win</th><th>Visible</th><th>Útil (reemplaza)</th><th>Demostrable</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Reporte semanal automatizado top SKUs por margen</strong></td>
+              <td>Tabla en Power BI Service</td>
+              <td>Excel manual armado cada lunes (3 hrs)</td>
+              <td>Live con datos del ERP</td>
+            </tr>
+            <tr>
+              <td><strong>Vista limpia de comisiones Marketplace mes a mes</strong></td>
+              <td>Dashboard con tres KPIs</td>
+              <td>Búsqueda manual en plataforma Marketplace</td>
+              <td>Conectado a la fuente real</td>
+            </tr>
+            <tr>
+              <td><strong>Alerta automática cuando margen &lt; 22%</strong></td>
+              <td>Email o Teams al CFO</td>
+              <td>Revisión manual semanal</td>
+              <td>Disparada con datos en producción</td>
+            </tr>
+            <tr>
+              <td><strong>Resumen ejecutivo mensual auto-generado</strong></td>
+              <td>PDF con cifras y gráficos</td>
+              <td>Powerpoint hecho cada mes por el analista</td>
+              <td>Generado por el sistema, no a mano</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ───── MoSCoW ───── -->
+    <section id="moscow" class="section">
+      <div class="section-eyebrow">1.3.6</div>
+      <h2 class="section-title">Priorización MoSCoW · qué entra al Sprint 1</h2>
+      <p class="section-lead">Tu backlog inicial tendrá 20–40 historias candidatas. Solo 6–10 entran al Sprint 1. La técnica de priorización estándar es <strong>MoSCoW</strong>: cuatro categorías, criterios claros, decisión rápida.</p>
+
+      <div class="moscow-grid">
+        <div class="moscow-card m">
+          <div class="moscow-letter">M</div>
+          <div class="moscow-name">Must have</div>
+          <div class="moscow-desc">Sin esto el sprint <strong>fracasa</strong>. Los Quick Wins comprometidos al sponsor van aquí. Si no entra todo lo Must, se baja alcance de Should, no de Must.</div>
+        </div>
+        <div class="moscow-card s">
+          <div class="moscow-letter">S</div>
+          <div class="moscow-name">Should have</div>
+          <div class="moscow-desc"><strong>Importante</strong> pero el sprint puede sobrevivir sin esto. Si hay capacidad, entra. Si no, pasa al siguiente sprint sin drama.</div>
+        </div>
+        <div class="moscow-card c">
+          <div class="moscow-letter">C</div>
+          <div class="moscow-name">Could have</div>
+          <div class="moscow-desc">Sería <strong>bueno tenerlo</strong> pero su ausencia no se nota. Solo entra si el equipo termina temprano. Casi nunca pasa.</div>
+        </div>
+        <div class="moscow-card w">
+          <div class="moscow-letter">W</div>
+          <div class="moscow-name">Won't have</div>
+          <div class="moscow-desc"><strong>Decididamente fuera</strong> de este sprint. No es rechazo definitivo — es claridad sobre el alcance. Vive en el backlog para sprints futuros.</div>
+        </div>
+      </div>
+
+      <div class="concept">
+        <div class="callout-title">La regla del 60/30/10 para Sprint 1</div>
+        <p>Un Sprint 1 bien planeado distribuye la capacidad aproximadamente así: <strong>60% Must</strong> (los Quick Wins comprometidos + lo crítico de fuentes), <strong>30% Should</strong> (mejoras y profundizaciones), <strong>10% buffer</strong> para bloqueadores imprevistos. <em>Si tu Sprint 1 tiene 90% Must, está sobrecargado y va a fallar.</em> Si tiene 30% Must, no estás comprometiéndote lo suficiente.</p>
+      </div>
+    </section>
+
+    <!-- ───── CEREMONIAS ───── -->
+    <section id="ceremonias" class="section">
+      <div class="section-eyebrow">1.3.7</div>
+      <h2 class="section-title">Las cuatro ceremonias adaptadas a equipos BI pequeños</h2>
+      <p class="section-lead">Scrum «por libro» asume equipos de 5–9 personas. Un equipo BI mediano son <strong>2–4 personas</strong>. Las ceremonias se mantienen pero se acortan dramáticamente. Aquí están las versiones operativas reales.</p>
+
+      <div class="ceremonies-grid">
+        <div class="ceremony-card">
+          <div class="ceremony-header">
+            <span class="ceremony-name">Sprint Planning</span>
+            <span class="ceremony-time">2 hrs · lunes mañana</span>
+          </div>
+          <div class="ceremony-body">
+            <div class="ceremony-body-label">Para qué sirve</div>
+            <div class="ceremony-body-text">Acordar la <strong>meta del sprint</strong> y seleccionar las historias del backlog que entran. Termina con un compromiso explícito del equipo.</div>
+            <div class="ceremony-body-label">Cómo se ve en equipo pequeño</div>
+            <div class="ceremony-body-text">Dos horas máximo. Primera hora: priorizar con MoSCoW. Segunda hora: estimar story points y comprometer alcance. <strong>Sin Sprint Goal escrito, no se cierra la reunión.</strong></div>
+            <div class="ceremony-body-label">Antipatrón a evitar</div>
+            <div class="ceremony-body-text">Plannings que se extienden 4+ horas porque el equipo discute soluciones técnicas. <em>Planning es para acordar qué se hace, no cómo se hace.</em></div>
+          </div>
+        </div>
+
+        <div class="ceremony-card">
+          <div class="ceremony-header">
+            <span class="ceremony-name">Daily Standup</span>
+            <span class="ceremony-time">15 min · cada día 9:30am</span>
+          </div>
+          <div class="ceremony-body">
+            <div class="ceremony-body-label">Para qué sirve</div>
+            <div class="ceremony-body-text">Sincronización rápida del equipo y detección temprana de bloqueadores. Cada miembro responde <strong>tres preguntas</strong>: qué hice ayer, qué haré hoy, qué me bloquea.</div>
+            <div class="ceremony-body-label">Cómo se ve en equipo pequeño</div>
+            <div class="ceremony-body-text">15 minutos máximo, parados (de ahí «standup») o en una llamada con cámara. Si surge una discusión técnica, se aparta a otra reunión. <strong>Sin bloqueadores reportados, sin standup útil.</strong></div>
+            <div class="ceremony-body-label">Antipatrón a evitar</div>
+            <div class="ceremony-body-text">El standup se convierte en reporte de estatus al manager. <em>Es sincronización entre pares, no rendición de cuentas hacia arriba.</em></div>
+          </div>
+        </div>
+
+        <div class="ceremony-card">
+          <div class="ceremony-header">
+            <span class="ceremony-name">Sprint Review · Demo</span>
+            <span class="ceremony-time">1 hr · viernes mañana</span>
+          </div>
+          <div class="ceremony-body">
+            <div class="ceremony-body-label">Para qué sirve</div>
+            <div class="ceremony-body-text">Mostrar al sponsor y stakeholders <strong>lo que se construyó funcionando con datos reales</strong>. No es presentación de avance — es demostración de producto.</div>
+            <div class="ceremony-body-label">Cómo se ve en equipo pequeño</div>
+            <div class="ceremony-body-text">Una hora con el sponsor y dueños de datos presentes. Demo en vivo de cada Quick Win. Feedback se anota pero no se debate en la sala. <strong>El equipo demuestra; el sponsor recibe.</strong></div>
+            <div class="ceremony-body-label">Antipatrón a evitar</div>
+            <div class="ceremony-body-text">La demo se convierte en presentación de PowerPoint con capturas de pantalla. <em>Si no se ve funcionar con datos reales, no es Sprint Review — es teatro.</em></div>
+          </div>
+        </div>
+
+        <div class="ceremony-card">
+          <div class="ceremony-header">
+            <span class="ceremony-name">Retrospectiva</span>
+            <span class="ceremony-time">45 min · viernes tarde</span>
+          </div>
+          <div class="ceremony-body">
+            <div class="ceremony-body-label">Para qué sirve</div>
+            <div class="ceremony-body-text">Mejora continua del equipo. <strong>Solo el equipo, sin sponsor ni stakeholders.</strong> Tres preguntas: qué funcionó, qué no funcionó, qué cambiamos para el próximo sprint.</div>
+            <div class="ceremony-body-label">Cómo se ve en equipo pequeño</div>
+            <div class="ceremony-body-text">45 minutos. Termina con <strong>al menos un compromiso concreto y medible</strong> de cambio para el siguiente sprint. Se documenta y se revisa la próxima retro.</div>
+            <div class="ceremony-body-label">Antipatrón a evitar</div>
+            <div class="ceremony-body-text">Retros que terminan sin compromisos concretos («estuvo bien, sigamos así»). <em>Si nada cambia entre sprint y sprint, la retro es ornamental.</em></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───── CASO BRILLAQ ───── -->
+    <section id="brillaq" class="section">
+      <div class="section-eyebrow">1.3.8 · Caso aplicado</div>
+      <h2 class="section-title">Sprint 1 real · Proyecto Brillaq Cosmetics</h2>
+
+      <p>Esta es la planeación real del Sprint 1 que el equipo BI de Brillaq comprometió al CFO en el kick-off. <strong>Diez días hábiles, equipo de 3 personas, dos Quick Wins comprometidos, capacidad total 26 story points.</strong></p>
+
+      <h3 class="subsection">Meta del Sprint 1 · Brillaq</h3>
+
+      <div class="callout">
+        <div class="callout-title">Sprint Goal · firmado en kick-off</div>
+        <p style="font-size: 16px; font-style: italic; color: var(--azul-dk);">«Al cierre del viernes V2, el CFO de Brillaq tendrá <strong>dos reportes automatizados funcionando con datos reales del ERP</strong>: (1) Top 10 SKUs por margen semanal, y (2) Comisiones Marketplace mensuales. Ambos accesibles desde Power BI Service, refrescados sin intervención manual, con cifras validadas por el Gerente de Finanzas.»</p>
+      </div>
+
+      <h3 class="subsection">Backlog del Sprint 1 · 10 historias priorizadas</h3>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 6%">#</th>
+              <th>Historia</th>
+              <th style="width: 10%">Priori.</th>
+              <th style="width: 8%">Story Pts</th>
+              <th style="width: 12%">¿Quick Win?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Conexión segura al ERP de Brillaq (lectura de tablas de ventas y costos)</td><td><strong>Must</strong></td><td>5</td><td>No · habilitador</td></tr>
+            <tr><td>2</td><td>Reporte top 10 SKUs por margen semanal (QW 1)</td><td><strong>Must</strong></td><td>5</td><td><strong>✓ Sí</strong></td></tr>
+            <tr><td>3</td><td>Vista de comisiones Marketplace por mes (QW 2)</td><td><strong>Must</strong></td><td>5</td><td><strong>✓ Sí</strong></td></tr>
+            <tr><td>4</td><td>Charter del proyecto firmado por sponsor + dueño de datos</td><td><strong>Must</strong></td><td>2</td><td>No · gobernanza</td></tr>
+            <tr><td>5</td><td>Definición formal de «margen» firmada por Gte. Finanzas</td><td><strong>Must</strong></td><td>2</td><td>No · gobernanza</td></tr>
+            <tr><td>6</td><td>QA con muestra aleatoria de 30 SKUs vs ERP</td><td>Should</td><td>3</td><td>No · validación</td></tr>
+            <tr><td>7</td><td>Documentación técnica de conexión y modelo</td><td>Should</td><td>2</td><td>No · interno</td></tr>
+            <tr><td>8</td><td>Notificación automática a CFO cuando reporte se refresca</td><td>Should</td><td>2</td><td>Mejora QW</td></tr>
+            <tr><td>9</td><td>Diseño visual con paleta corporativa Brillaq</td><td>Could</td><td>1</td><td>Mejora estética</td></tr>
+            <tr><td>10</td><td>Migración del Excel manual a Power BI Service</td><td>Won't</td><td>—</td><td>Sprint 2</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <div class="callout-title">Cómo se ven los números del Sprint 1 de Brillaq</div>
+        <p><strong>Must (5 historias)</strong> = 19 puntos = 73% de la capacidad. Cerca del límite alto del 60-70% recomendado, pero justificable porque incluye los dos QW comprometidos.</p>
+        <p><strong>Should (3 historias)</strong> = 7 puntos = 27% de la capacidad. Mejoras sobre los QW que entran si hay tiempo.</p>
+        <p><strong>Could (1 historia)</strong> = 1 punto = 4%. Buffer real si todo sale perfecto.</p>
+        <p><strong>Capacidad total comprometida</strong>: 26 / 26 puntos. <em>Lleno pero no sobrecargado.</em></p>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         EJERCICIOS
+         ═══════════════════════════════════════════════════════════════ -->
+
+    <!-- ───── EJERCICIO 1: DISEÑADOR SPRINT 1 ───── -->
+    <section id="ejercicio-1" class="section">
+      <div class="exercise">
+        <div class="exercise-num">Ejercicio práctico 1 · 25 min</div>
+        <h3 class="exercise-title">Diseña tu propio Sprint 1</h3>
+        <div class="exercise-instructions">
+          <strong>Instrucciones:</strong> Define el Sprint Goal de tu Sprint 1 y construye un backlog de 6 a 10 historias con prioridad MoSCoW, story points (1, 2, 3, 5, 8) y marcando cuáles son Quick Wins. El sistema validará al final: <strong>Sprint Goal claro · al menos 2 Quick Wins · capacidad ≤ 30 puntos · al menos 60% Must</strong>.
+        </div>
+
+        <div class="sprint-planner">
+          <div class="sprint-goal-label">Sprint Goal</div>
+          <input type="text" id="sprint-goal" class="sprint-goal-input" placeholder='Ej. «Al cierre del Sprint 1, el sponsor tendrá dos reportes automatizados funcionando con datos reales del ERP, accesibles desde Power BI Service y validados por el dueño de datos.»' />
+
+          <table class="backlog-table" id="backlog-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Historia / Tarea</th>
+                <th style="width: 13%">MoSCoW</th>
+                <th style="width: 8%">Pts</th>
+                <th style="width: 11%">¿Quick Win?</th>
+                <th style="width: 4%"></th>
+              </tr>
+            </thead>
+            <tbody id="backlog-body"></tbody>
+          </table>
+
+          <div class="sprint-velocity" id="sprint-velocity">
+            <div class="velocity-stat">
+              <span class="velocity-label">Total pts</span>
+              <span class="velocity-value" id="vs-total">0</span>
+            </div>
+            <div class="velocity-stat">
+              <span class="velocity-label">Must</span>
+              <span class="velocity-value" id="vs-must">0</span>
+            </div>
+            <div class="velocity-stat">
+              <span class="velocity-label">% Must</span>
+              <span class="velocity-value" id="vs-pct-must">0%</span>
+            </div>
+            <div class="velocity-stat">
+              <span class="velocity-label">Quick Wins</span>
+              <span class="velocity-value" id="vs-qw">0</span>
+            </div>
+            <div class="velocity-stat">
+              <span class="velocity-label">Historias</span>
+              <span class="velocity-value" id="vs-rows">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exercise-actions">
+          <button class="btn btn-primary" onclick="auditSprint()">Auditar mi Sprint 1</button>
+          <button class="btn btn-secondary" onclick="addBacklogRow()">+ Agregar historia</button>
+          <button class="btn btn-secondary" onclick="loadSprintBrillaq()">Cargar Brillaq</button>
+          <button class="btn btn-secondary" onclick="exportSprint()">Exportar CSV</button>
+          <button class="btn btn-ghost" onclick="clearSprint()">Limpiar</button>
+        </div>
+
+        <div class="feedback-box info" id="sprint-feedback"></div>
+      </div>
+    </section>
+
+    <!-- ───── EJERCICIO 2: AUDITOR QUICK WIN ───── -->
+    <section id="ejercicio-2" class="section">
+      <div class="exercise">
+        <div class="exercise-num">Ejercicio práctico 2 · 15 min</div>
+        <h3 class="exercise-title">Auditor de Quick Wins · validación V-U-D</h3>
+        <div class="exercise-instructions">
+          <strong>Instrucciones:</strong> Escribe un candidato a Quick Win con descripción completa: qué entrega, a quién, qué reemplaza, dónde se ve. El sistema lo evaluará contra los <strong>3 criterios V-U-D</strong>. Un Quick Win presentable al sponsor debe pasar los 3 de 3. <em>Prueba primero con candidatos malos a propósito para ver cómo el sistema detecta los falsos Quick Wins.</em>
+        </div>
+
+        <div class="qw-audit-card">
+          <textarea id="qw-text" class="qw-input" placeholder='Ejemplo: «Reporte semanal en Power BI Service con el top 10 SKUs por margen, conectado al ERP, refrescado cada lunes en la mañana automáticamente. Reemplaza el Excel manual que el equipo de Finanzas arma cada lunes en 3 horas. El CFO lo verá en su tablero personal y podrá mostrarlo en junta del Director General.»'></textarea>
+
+          <div class="exercise-actions">
+            <button class="btn btn-primary" onclick="auditQW()">Auditar Quick Win</button>
+            <button class="btn btn-secondary" onclick="loadQwGood()">Cargar QW bueno</button>
+            <button class="btn btn-secondary" onclick="loadQwBad()">Cargar QW malo</button>
+            <button class="btn btn-ghost" onclick="clearQW()">Limpiar</button>
+          </div>
+
+          <div id="qw-criteria-result" style="margin-top: 18px; display: none;">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: var(--accent-dk); text-transform: uppercase; font-weight: 700; margin-bottom: 12px;">Resultado de auditoría · 3 criterios V-U-D</div>
+            <div class="qw-criteria-grid" id="qw-criteria-grid"></div>
+            <div class="feedback-box info" id="qw-final-verdict"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───── EJERCICIO 3: DAILY STANDUP ───── -->
+    <section id="ejercicio-3" class="section">
+      <div class="exercise">
+        <div class="exercise-num">Ejercicio práctico 3 · 12 min</div>
+        <h3 class="exercise-title">Simulador de Daily Standup · detecta anti-patrones</h3>
+        <div class="exercise-instructions">
+          <strong>Instrucciones:</strong> Escribe tu intervención en un Daily Standup respondiendo las tres preguntas canónicas. El sistema analizará tu respuesta y te dirá si caes en alguno de los <strong>5 anti-patrones más comunes</strong>: reporte al manager, ausencia de bloqueadores, ambigüedad temporal, soluciones técnicas en el standup, omitir compromisos concretos.
+        </div>
+
+        <div class="standup-block">
+          <div class="standup-question">
+            <div class="standup-q-num">PREGUNTA 1 DE 3</div>
+            <div class="standup-q-text">¿Qué hice ayer?</div>
+            <div class="standup-q-hint">Concreto y específico. No «trabajé en el dashboard» — di qué historia avanzaste y en qué punto la dejaste.</div>
+            <textarea id="standup-q1" class="standup-input" placeholder="Ej. «Ayer terminé la conexión al ERP y validé que los 30 SKUs de prueba traen datos correctos. La historia H1 está cerrada.»"></textarea>
+          </div>
+
+          <div class="standup-question">
+            <div class="standup-q-num">PREGUNTA 2 DE 3</div>
+            <div class="standup-q-text">¿Qué haré hoy?</div>
+            <div class="standup-q-hint">Compromiso medible. Una o dos historias específicas, no una lista interminable de cosas pequeñas.</div>
+            <textarea id="standup-q2" class="standup-input" placeholder="Ej. «Hoy voy a construir la consulta DAX del top 10 SKUs por margen, historia H2. Mi meta es tenerla funcional al cierre del día para QA mañana.»"></textarea>
+          </div>
+
+          <div class="standup-question">
+            <div class="standup-q-num">PREGUNTA 3 DE 3</div>
+            <div class="standup-q-text">¿Qué me bloquea?</div>
+            <div class="standup-q-hint">Si todo va bien, di «sin bloqueadores». Pero si hay algo, dilo aquí — el standup es para detectarlos temprano.</div>
+            <textarea id="standup-q3" class="standup-input" placeholder='Ej. «Necesito que el Gte. de Finanzas valide la definición de «margen contributivo» antes del jueves. Si no llega, el QA del viernes se atrasa.»'></textarea>
+          </div>
+        </div>
+
+        <div class="exercise-actions">
+          <button class="btn btn-primary" onclick="auditStandup()">Analizar mi standup</button>
+          <button class="btn btn-secondary" onclick="loadStandupGood()">Ejemplo bueno</button>
+          <button class="btn btn-secondary" onclick="loadStandupBad()">Ejemplo malo</button>
+          <button class="btn btn-ghost" onclick="clearStandup()">Limpiar</button>
+        </div>
+
+        <div class="feedback-box info" id="standup-feedback"></div>
+      </div>
+    </section>
+
+    <!-- ───── ERRORES ───── -->
+    <section id="errores" class="section">
+      <div class="section-eyebrow">1.3.9</div>
+      <h2 class="section-title">Errores comunes en Sprint 1</h2>
+
+      <div class="error">
+        <div class="callout-title">Sobre-comprometer el Sprint 1 para impresionar al sponsor</div>
+        <p>El analista junior, al ver al sponsor entusiasmado, promete 6 Quick Wins en lugar de 2. <strong>Termina entregando 0 funcionales</strong>, todos a medias. La credibilidad se quema en la primera demo. <em>Mejor prometer dos quick wins impecables que cinco entregables a medias.</em></p>
+      </div>
+
+      <div class="error">
+        <div class="callout-title">Sprint Goal vago tipo «avanzar en el proyecto»</div>
+        <p>Un Sprint Goal que no se puede demostrar en una pantalla al final del sprint no es un Sprint Goal — es una intención. <strong>El test:</strong> ¿el sponsor sabrá distinguir un sprint exitoso de uno fallido leyendo solo el goal? Si la respuesta es no, reescríbelo.</p>
+      </div>
+
+      <div class="error">
+        <div class="callout-title">Daily Standup que dura 45 minutos</div>
+        <p>El standup deja de ser standup cuando supera los 15 minutos. Si el equipo necesita 45 minutos para sincronizarse diariamente, el problema no es el standup — es que las historias están mal divididas o hay dependencias mal gestionadas. <strong>El tiempo del standup es síntoma, no causa.</strong></p>
+      </div>
+
+      <div class="error">
+        <div class="callout-title">Demo del Sprint 1 sin datos reales</div>
+        <p>Mostrar capturas de pantalla, mockups o «cómo se verá» en lugar de funcionamiento real con datos en producción. <strong>El sponsor lo nota inmediatamente.</strong> Una demo sin datos reales transmite el mensaje opuesto al deseado: que el proyecto no está donde se prometió.</p>
+      </div>
+
+      <div class="error">
+        <div class="callout-title">Saltarse la Retrospectiva «porque no hay tiempo»</div>
+        <p>Las retros son el mecanismo que evita que el Sprint 2 repita los errores del Sprint 1. <strong>Saltarlas es garantizar que el Sprint 2 sea igual de imperfecto que el Sprint 1.</strong> 45 minutos de retro al final del viernes son la inversión con mayor retorno de todo el proceso ágil.</p>
+      </div>
+    </section>
+
+    <!-- ───── SÍNTESIS ───── -->
+    <section id="sintesis" class="section">
+      <div class="section-eyebrow">1.3.10</div>
+      <h2 class="section-title">Síntesis del subtema 1.3</h2>
+      <p>Un analista BI Semi-Senior maduro <strong>entrega valor visible cada dos semanas</strong>, no cada seis meses. Usa Scrum para el build inicial del proyecto y considera Kanban solo para fase de mantenimiento. Diseña Sprints 1 con <strong>al menos dos Quick Wins</strong> que cumplen la regla V-U-D (Visibles, Útiles, Demostrables). Prioriza con MoSCoW respetando la distribución 60% Must / 30% Should / 10% buffer. Sostiene las cuatro ceremonias —Planning, Daily, Review, Retro— sin reducirlas a teatro corporativo. Y sabe que <strong>el Sprint 1 establece la credibilidad con la que se opera todo el resto del proyecto</strong>.</p>
+
+      <div class="callout">
+        <div class="callout-title">La promesa del subtema</div>
+        <p>Si dominas la anatomía del Sprint 1, la regla V-U-D de los Quick Wins y la distribución 60/30/10 con MoSCoW, <strong>te conviertes en el analista que el sponsor invita al siguiente proyecto antes de terminar este</strong>. La diferencia entre BI Analyst y BI Lead no es saber DAX — es saber producir credibilidad ejecutiva en dos semanas. <em>Esa habilidad marca la frontera salarial entre USD 30-45K (Semi-Senior) y USD 60-90K (BI Lead) en el mercado mexicano 2026.</em></p>
+      </div>
+    </section>
+
+  </article>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-row">
+          <img class="footer-logo" id="footer-logo" alt="IEFPI" />
+          <div class="footer-brand-text">
+            <span class="footer-brand-name">IEFPI · Grupo Avance</span>
+            <span class="footer-brand-tag">Instituto en Educación y Formación Profesional Integral</span>
+          </div>
+        </div>
+        <p class="footer-desc">Esta guía interactiva forma parte del Diplomado 023-26 en Storytelling y Visualización de Datos con IA y Power BI. Recurso producido bajo identidad institucional IEFPI.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Diplomado</h4>
+        <ul>
+          <li><a href="https://www.iefpi.com.mx" target="_blank" rel="noopener">Inscríbete a la 2ª gen</a></li>
+          <li><a href="https://www.iefpi.com.mx" target="_blank" rel="noopener">Calendario académico</a></li>
+          <li><a href="https://www.iefpi.com.mx" target="_blank" rel="noopener">Plan de estudios</a></li>
+          <li><a href="https://www.iefpi.com.mx" target="_blank" rel="noopener">Claustro docente</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="https://www.iefpi.com.mx" target="_blank" rel="noopener">www.iefpi.com.mx</a></li>
+          <li>WhatsApp: 55 31 19 83 55</li>
+          <li>Tel: 55 90 39 28 15</li>
+          <li>Torrente 62, Álvaro Obregón, CDMX</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>
+        Recurso instruccional · Módulo 5 · Unidad 1 · Subtema 1.3<br/>
+        Docente titular: Mtro. José Luis Flores Compadre · Semana 13 · 13 agosto 2026
+      </div>
+      <div>
+        Diplomado 023-26 · 2ª Generación 2026<br/>
+        © Instituto en Educación y Formación Profesional Integral · <a href="https://www.iefpi.com.mx" target="_blank" rel="noopener">iefpi.com.mx</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const IEFPI_LOGO = "data:image/jpeg;base64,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";
+document.getElementById('topbar-logo').src = IEFPI_LOGO;
+document.getElementById('footer-logo').src = IEFPI_LOGO;
+
+// Sidenav active on scroll
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.sidenav-list a');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const id = entry.target.id;
+      const link = document.querySelector(`.sidenav-list a[href="#${id}"]`);
+      if (link) link.classList.add('active');
+    }
+  });
+}, { rootMargin: '-25% 0px -65% 0px', threshold: 0 });
+sections.forEach(s => observer.observe(s));
+
+// ═══════════════════════════════════════════════════════════════
+// EJERCICIO 1: DISEÑADOR DE SPRINT 1
+// ═══════════════════════════════════════════════════════════════
+let backlogData = [
+  { story: '', moscow: '', pts: '', qw: '' },
+  { story: '', moscow: '', pts: '', qw: '' },
+  { story: '', moscow: '', pts: '', qw: '' },
+  { story: '', moscow: '', pts: '', qw: '' },
+  { story: '', moscow: '', pts: '', qw: '' },
+  { story: '', moscow: '', pts: '', qw: '' },
+];
+
+const SPRINT_BRILLAQ = {
+  goal: 'Al cierre del viernes V2, el CFO de Brillaq tendrá dos reportes automatizados funcionando con datos reales del ERP: (1) Top 10 SKUs por margen semanal y (2) Comisiones Marketplace mensuales, accesibles desde Power BI Service y validados por el Gte. de Finanzas.',
+  rows: [
+    { story: 'Conexión segura al ERP de Brillaq', moscow: 'Must', pts: '5', qw: 'No' },
+    { story: 'Reporte top 10 SKUs por margen semanal (QW 1)', moscow: 'Must', pts: '5', qw: 'Sí' },
+    { story: 'Vista de comisiones Marketplace por mes (QW 2)', moscow: 'Must', pts: '5', qw: 'Sí' },
+    { story: 'Charter del proyecto firmado por sponsor', moscow: 'Must', pts: '2', qw: 'No' },
+    { story: 'Definición formal de "margen" firmada', moscow: 'Must', pts: '2', qw: 'No' },
+    { story: 'QA con muestra aleatoria de 30 SKUs vs ERP', moscow: 'Should', pts: '3', qw: 'No' },
+    { story: 'Documentación técnica de conexión y modelo', moscow: 'Should', pts: '2', qw: 'No' },
+    { story: 'Notificación automática a CFO cuando reporte refresca', moscow: 'Should', pts: '2', qw: 'No' },
+    { story: 'Diseño visual con paleta corporativa Brillaq', moscow: 'Could', pts: '1', qw: 'No' },
+  ],
+};
+
+function escapeAttr(s) {
+  return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+}
+
+function renderBacklog() {
+  const tbody = document.getElementById('backlog-body');
+  tbody.innerHTML = backlogData.map((row, idx) => `
+    <tr>
+      <td style="text-align:center; font-family:'JetBrains Mono', monospace; font-weight:700; color:var(--accent-dk);">${idx + 1}</td>
+      <td><input type="text" value="${escapeAttr(row.story)}" data-field="story" data-idx="${idx}" placeholder="Historia o tarea..." /></td>
+      <td>
+        <select data-field="moscow" data-idx="${idx}" class="moscow-select">
+          <option value="">·</option>
+          <option value="Must" ${row.moscow === 'Must' ? 'selected' : ''}>Must</option>
+          <option value="Should" ${row.moscow === 'Should' ? 'selected' : ''}>Should</option>
+          <option value="Could" ${row.moscow === 'Could' ? 'selected' : ''}>Could</option>
+          <option value="Won't" ${row.moscow === "Won't" ? 'selected' : ''}>Won't</option>
+        </select>
+      </td>
+      <td><input type="text" value="${escapeAttr(row.pts)}" data-field="pts" data-idx="${idx}" placeholder="0" class="pts-input" /></td>
+      <td>
+        <select data-field="qw" data-idx="${idx}" class="qw-select">
+          <option value="">·</option>
+          <option value="Sí" ${row.qw === 'Sí' ? 'selected' : ''}>Sí</option>
+          <option value="No" ${row.qw === 'No' ? 'selected' : ''}>No</option>
+        </select>
+      </td>
+      <td style="text-align:center;"><button class="backlog-icon-btn" onclick="removeBacklogRow(${idx})" title="Eliminar">✕</button></td>
+    </tr>
+  `).join('');
+
+  tbody.querySelectorAll('input, select').forEach(el => {
+    el.addEventListener('input', updateBacklogFromUI);
+    el.addEventListener('change', updateBacklogFromUI);
+  });
+  updateBacklogStats();
+}
+
+function updateBacklogFromUI(e) {
+  const idx = parseInt(e.target.dataset.idx);
+  const field = e.target.dataset.field;
+  backlogData[idx][field] = e.target.value;
+  updateBacklogStats();
+}
+
+function updateBacklogStats() {
+  let total = 0, must = 0, qw = 0, rows = 0;
+  backlogData.forEach(r => {
+    const pts = parseInt(r.pts) || 0;
+    if (r.story.trim() || pts > 0) rows++;
+    total += pts;
+    if (r.moscow === 'Must') must += pts;
+    if (r.qw === 'Sí') qw++;
+  });
+  document.getElementById('vs-total').textContent = total;
+  document.getElementById('vs-must').textContent = must;
+  document.getElementById('vs-pct-must').textContent = total > 0 ? Math.round((must / total) * 100) + '%' : '0%';
+  document.getElementById('vs-qw').textContent = qw;
+  document.getElementById('vs-rows').textContent = rows;
+
+  // Colorear total según capacidad
+  const totalEl = document.getElementById('vs-total');
+  totalEl.classList.remove('over', 'warn', 'ok');
+  if (total > 30) totalEl.classList.add('over');
+  else if (total > 26) totalEl.classList.add('warn');
+  else if (total > 0) totalEl.classList.add('ok');
+}
+
+function addBacklogRow() {
+  if (backlogData.length >= 12) {
+    const fb = document.getElementById('sprint-feedback');
+    fb.className = 'feedback-box warning show';
+    fb.innerHTML = '<strong>Máximo 12 historias.</strong> Un Sprint 1 con más de 10–12 historias está sobrecargado — divide en sprints futuros.';
+    return;
+  }
+  backlogData.push({ story: '', moscow: '', pts: '', qw: '' });
+  renderBacklog();
+}
+
+function removeBacklogRow(idx) {
+  if (backlogData.length <= 3) {
+    const fb = document.getElementById('sprint-feedback');
+    fb.className = 'feedback-box warning show';
+    fb.innerHTML = '<strong>Mínimo 3 historias.</strong> Un Sprint 1 con menos de 3 historias no es realista.';
+    return;
+  }
+  backlogData.splice(idx, 1);
+  renderBacklog();
+}
+
+function loadSprintBrillaq() {
+  document.getElementById('sprint-goal').value = SPRINT_BRILLAQ.goal;
+  backlogData = JSON.parse(JSON.stringify(SPRINT_BRILLAQ.rows));
+  renderBacklog();
+  const fb = document.getElementById('sprint-feedback');
+  fb.className = 'feedback-box info show';
+  fb.innerHTML = '<strong>✓ Sprint Brillaq cargado.</strong> 9 historias priorizadas con MoSCoW, 26 puntos totales, 2 Quick Wins comprometidos. Es el Sprint 1 real del proyecto. Pruébalo con «Auditar mi Sprint 1».';
+}
+
+function clearSprint() {
+  document.getElementById('sprint-goal').value = '';
+  backlogData = [
+    { story: '', moscow: '', pts: '', qw: '' },
+    { story: '', moscow: '', pts: '', qw: '' },
+    { story: '', moscow: '', pts: '', qw: '' },
+    { story: '', moscow: '', pts: '', qw: '' },
+    { story: '', moscow: '', pts: '', qw: '' },
+    { story: '', moscow: '', pts: '', qw: '' },
+  ];
+  renderBacklog();
+  document.getElementById('sprint-feedback').classList.remove('show');
+}
+
+function exportSprint() {
+  const goal = document.getElementById('sprint-goal').value.trim();
+  let txt = 'SPRINT 1 · PLANEACIÓN\n=====================\n\n';
+  txt += 'SPRINT GOAL:\n' + (goal || '(sin definir)') + '\n\n';
+  txt += 'BACKLOG:\n';
+  txt += '#,Historia,MoSCoW,Story Pts,Quick Win\n';
+  backlogData.forEach((r, i) => {
+    txt += `${i + 1},"${r.story.replace(/"/g, '""')}",${r.moscow},${r.pts},${r.qw}\n`;
+  });
+
+  const stats = {
+    total: backlogData.reduce((a, r) => a + (parseInt(r.pts) || 0), 0),
+    must: backlogData.filter(r => r.moscow === 'Must').reduce((a, r) => a + (parseInt(r.pts) || 0), 0),
+    qw: backlogData.filter(r => r.qw === 'Sí').length,
+  };
+  txt += `\n=====================\nTotal pts: ${stats.total} · Must: ${stats.must} pts (${stats.total > 0 ? Math.round(stats.must / stats.total * 100) : 0}%) · Quick Wins: ${stats.qw}\n`;
+  txt += '\nGenerado con la guía interactiva 1.3 del Diplomado 023-26\nIEFPI · Instituto en Educación y Formación Profesional Integral\nwww.iefpi.com.mx\n';
+
+  const blob = new Blob([txt], { type: 'text/plain;charset=utf-8;' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = `sprint_1_planeacion_${new Date().toISOString().slice(0,10)}.txt`;
+  link.click();
+
+  const fb = document.getElementById('sprint-feedback');
+  fb.className = 'feedback-box success show';
+  fb.innerHTML = `<strong>✓ Sprint exportado.</strong> Descargaste tu Sprint 1 como archivo de texto. Llévalo a tu reunión de Sprint Planning y úsalo como base de la discusión.`;
+}
+
+function auditSprint() {
+  const fb = document.getElementById('sprint-feedback');
+  fb.className = 'feedback-box show';
+
+  const goal = document.getElementById('sprint-goal').value.trim();
+  const total = backlogData.reduce((a, r) => a + (parseInt(r.pts) || 0), 0);
+  const mustPts = backlogData.filter(r => r.moscow === 'Must').reduce((a, r) => a + (parseInt(r.pts) || 0), 0);
+  const qwCount = backlogData.filter(r => r.qw === 'Sí').length;
+  const rowsFilled = backlogData.filter(r => r.story.trim() && r.moscow && r.pts).length;
+
+  const checks = [];
+  const fails = [];
+
+  // 1. Sprint Goal claro
+  if (goal.length >= 50 && /sprint|sponsor|cfo|director|dashboard|reporte|cierre|funcional|entreg|complet/i.test(goal)) {
+    checks.push('Sprint Goal claro y específico');
+  } else if (goal.length === 0) {
+    fails.push('Falta Sprint Goal · sin meta de sprint, el equipo no sabe qué priorizar');
+  } else {
+    fails.push('Sprint Goal demasiado vago — debe mencionar al sponsor o entregable específico');
+  }
+
+  // 2. Al menos 2 Quick Wins
+  if (qwCount >= 2) {
+    checks.push(`${qwCount} Quick Wins comprometidos (mínimo 2)`);
+  } else {
+    fails.push(`Solo ${qwCount} Quick Win — el objetivo del subtema es entregar mínimo 2`);
+  }
+
+  // 3. Capacidad ≤ 30 pts
+  if (total === 0) {
+    fails.push('Sin story points asignados — no se puede medir capacidad');
+  } else if (total <= 26) {
+    checks.push(`Capacidad ${total} pts · dentro del rango saludable (≤26)`);
+  } else if (total <= 30) {
+    checks.push(`Capacidad ${total} pts · al límite (26-30)`);
+  } else {
+    fails.push(`Capacidad ${total} pts · sobrecargada (>30) — alto riesgo de no terminar`);
+  }
+
+  // 4. % Must ≥ 60%
+  if (total > 0) {
+    const pctMust = Math.round((mustPts / total) * 100);
+    if (pctMust >= 60 && pctMust <= 80) {
+      checks.push(`${pctMust}% Must · distribución 60/30/10 respetada`);
+    } else if (pctMust > 80) {
+      fails.push(`${pctMust}% Must · demasiado · sin buffer para imprevistos`);
+    } else if (pctMust >= 40) {
+      fails.push(`${pctMust}% Must · poco compromiso · objetivo es 60-70%`);
+    } else {
+      fails.push(`${pctMust}% Must · insuficiente compromiso al sponsor`);
+    }
+  }
+
+  // 5. Mínimo 5 filas con datos completos
+  if (rowsFilled >= 5) {
+    checks.push(`${rowsFilled} historias completamente definidas`);
+  } else {
+    fails.push(`Solo ${rowsFilled} historias completas — mínimo 5 para un Sprint 1 realista`);
+  }
+
+  let detail = '';
+  if (checks.length > 0) detail += '<ul style="margin-top:10px; margin-left:18px;">' + checks.map(c => `<li style="color: var(--green-deep);">✓ ${c}</li>`).join('') + '</ul>';
+  if (fails.length > 0) detail += '<ul style="margin-top:10px; margin-left:18px;">' + fails.map(f => `<li style="color: var(--red-dk);">✗ ${f}</li>`).join('') + '</ul>';
+
+  if (fails.length === 0 && checks.length >= 4) {
+    fb.classList.add('success');
+    fb.innerHTML = `<strong>✓ Sprint 1 defendible ante el sponsor (${checks.length}/5 criterios).</strong> Tu planeación cumple los criterios clave: Sprint Goal claro, mínimo 2 Quick Wins, capacidad balanceada, distribución MoSCoW correcta. Exporta y llévalo a tu Sprint Planning real.` + detail;
+  } else if (fails.length <= 2) {
+    fb.classList.add('info');
+    fb.innerHTML = `<strong>Sprint con áreas de mejora (${checks.length} aciertos, ${fails.length} ajustes).</strong> Casi listo — corrige las observaciones abajo antes de comprometerlo al sponsor.` + detail;
+  } else {
+    fb.classList.add('warning');
+    fb.innerHTML = `<strong>Sprint no listo para presentar (${fails.length} problemas).</strong> Carga el ejemplo Brillaq como referencia y ajusta tu planeación.` + detail;
+  }
+}
+
+renderBacklog();
+
+// ═══════════════════════════════════════════════════════════════
+// EJERCICIO 2: AUDITOR DE QUICK WIN V-U-D
+// ═══════════════════════════════════════════════════════════════
+function loadQwGood() {
+  document.getElementById('qw-text').value = 'Reporte semanal en Power BI Service con el top 10 SKUs por margen, conectado al ERP de Brillaq, refrescado cada lunes en la mañana automáticamente. Reemplaza el Excel manual que el equipo de Finanzas arma cada lunes en 3 horas. El CFO lo verá en su tablero personal y podrá mostrarlo en junta del Director General. Funciona con datos reales en producción desde el viernes 5 del Sprint 1.';
+}
+
+function loadQwBad() {
+  document.getElementById('qw-text').value = 'Diseño del modelo dimensional para el dashboard de margen.';
+}
+
+function clearQW() {
+  document.getElementById('qw-text').value = '';
+  document.getElementById('qw-criteria-result').style.display = 'none';
+}
+
+function auditQW() {
+  const text = document.getElementById('qw-text').value.trim();
+  const result = document.getElementById('qw-criteria-result');
+  const grid = document.getElementById('qw-criteria-grid');
+  const verdict = document.getElementById('qw-final-verdict');
+
+  result.style.display = 'block';
+
+  if (text.length < 15) {
+    grid.innerHTML = '';
+    verdict.className = 'feedback-box warning show';
+    verdict.innerHTML = '<strong>Descripción demasiado corta.</strong> Describe el Quick Win con al menos 30 caracteres incluyendo qué entrega, dónde se ve, qué reemplaza.';
+    return;
+  }
+
+  const lower = text.toLowerCase();
+
+  const criteria = [
+    {
+      letter: 'V',
+      label: 'Visible',
+      tip: 'Se puede mostrar en pantalla al sponsor',
+      pass: /dashboard|reporte|pantalla|power\s?bi|tablero|gráfic|tabla|interfaz|vista|email|teams|notificaci|pdf|excel|alerta|panel/i.test(text)
+    },
+    {
+      letter: 'U',
+      label: 'Útil · reemplaza esfuerzo manual',
+      tip: 'Sustituye un proceso manual o repetitivo',
+      pass: /reemplaza|sustitu|elimina|ahorr|automatiz|en lugar|antes\s+(se|hac[íi]a|tom)|manual|cada (lunes|d[íi]a|semana|mes)|antiguo|previamente/i.test(lower)
+    },
+    {
+      letter: 'D',
+      label: 'Demostrable con datos reales',
+      tip: 'Funciona hoy, no es mockup ni promesa',
+      pass: /datos reales|producción|funciona|conectado|refresc|automátic|en vivo|live|este lunes|cierre|al final|hoy/i.test(lower) && !/cuando.*?(esté|listo|termin)|mockup|prototip|figma|propuesta/i.test(lower)
+    },
+  ];
+
+  const passed = criteria.filter(c => c.pass).length;
+
+  grid.innerHTML = criteria.map(c => `
+    <div class="qw-criterion ${c.pass ? 'pass' : 'fail'}">
+      <div class="qw-criterion-letter">${c.letter}</div>
+      <div class="qw-criterion-text">
+        <strong>${c.label}</strong>
+        <div style="font-size: 11px; opacity: 0.8;">${c.tip}</div>
+      </div>
+      <div class="qw-criterion-result">${c.pass ? '✓ PASS' : '✗ FAIL'}</div>
+    </div>
+  `).join('');
+
+  verdict.className = 'feedback-box show';
+
+  if (passed === 3) {
+    verdict.classList.add('success');
+    verdict.innerHTML = `<strong>✓ Quick Win defendible ante el sponsor (3/3 criterios V-U-D).</strong> Este candidato cumple los tres criterios obligatorios: es Visible, Útil y Demostrable. Inclúyelo en tu Sprint 1 con confianza. <em>Esta es la calidad de entregable que asegura el presupuesto del siguiente sprint.</em>`;
+  } else if (passed === 2) {
+    verdict.classList.add('info');
+    const missing = criteria.filter(c => !c.pass).map(c => c.label).join(', ');
+    verdict.innerHTML = `<strong>Casi Quick Win (2/3 criterios).</strong> Le falta cumplir: <strong>${missing}</strong>. Reformula la descripción incluyendo elementos del criterio faltante antes de presentarlo al sponsor.`;
+  } else if (passed === 1) {
+    verdict.classList.add('warning');
+    verdict.innerHTML = `<strong>No es un Quick Win presentable (1/3 criterios).</strong> Esto es un entregable interno válido pero no califica para mostrarse al sponsor como Quick Win. Probablemente sea trabajo de habilitación o documentación — incluye en el sprint pero <em>no lo llames Quick Win</em>.`;
+  } else {
+    verdict.classList.add('danger');
+    verdict.innerHTML = `<strong>Falso Quick Win (0/3 criterios).</strong> Esto es trabajo interno del equipo, no un entregable presentable. Frases como «diseño del modelo» o «documentación» son válidas en el sprint pero <strong>no se presentan como Quick Wins</strong>. Si lo nombras así, devalúas el término ante el sponsor.`;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// EJERCICIO 3: DAILY STANDUP SIMULATOR
+// ═══════════════════════════════════════════════════════════════
+function loadStandupGood() {
+  document.getElementById('standup-q1').value = 'Ayer terminé la conexión al ERP y validé que los 30 SKUs de muestra traen datos correctos. La historia H1 quedó cerrada al cierre del día.';
+  document.getElementById('standup-q2').value = 'Hoy voy a construir la medida DAX del top 10 SKUs por margen, historia H2. Mi meta es tenerla funcional para QA mañana en la mañana.';
+  document.getElementById('standup-q3').value = 'Necesito que el Gte. de Finanzas valide la definición de «margen contributivo» antes del jueves. Si no llega validación, el QA del viernes se atrasa al lunes.';
+}
+
+function loadStandupBad() {
+  document.getElementById('standup-q1').value = 'Ayer trabajé en el dashboard.';
+  document.getElementById('standup-q2').value = 'Hoy voy a seguir avanzando en varias cosas del proyecto.';
+  document.getElementById('standup-q3').value = '';
+}
+
+function clearStandup() {
+  ['standup-q1', 'standup-q2', 'standup-q3'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('standup-feedback').classList.remove('show');
+}
+
+function auditStandup() {
+  const q1 = document.getElementById('standup-q1').value.trim();
+  const q2 = document.getElementById('standup-q2').value.trim();
+  const q3 = document.getElementById('standup-q3').value.trim();
+  const fb = document.getElementById('standup-feedback');
+  fb.className = 'feedback-box show';
+
+  if (q1.length < 10 || q2.length < 10) {
+    fb.classList.add('warning');
+    fb.innerHTML = '<strong>Respuestas demasiado cortas.</strong> Las preguntas 1 y 2 requieren respuestas concretas (al menos 10 caracteres). Si no hay bloqueadores, la pregunta 3 puede decir explícitamente «sin bloqueadores».';
+    return;
+  }
+
+  const antipatterns = [];
+  const wins = [];
+
+  // Anti-patrón 1: Ambigüedad temporal ("trabajé en", "avanzando", "varias cosas")
+  if (/trabaj[ée]\s+en\s+el|avanz[áa]ndo|varias\s+cosas|cosas\s+del|el\s+proyecto\s*\.|del\s+proyecto\s*\.|cosas\s+pequeñ/i.test(q1 + ' ' + q2)) {
+    antipatterns.push('<strong>Ambigüedad temporal.</strong> Frases como «trabajé en el dashboard» o «avanzando en varias cosas» no permiten al equipo evaluar progreso. Especifica qué historia, en qué punto la dejaste, qué story points cerraste.');
+  } else {
+    wins.push('Respuestas concretas con referencias a historias específicas.');
+  }
+
+  // Anti-patrón 2: Sin mención a historias o entregables específicos
+  if (!/\bh\d|historia\s*\d|sprint|story|punto|cierr[éaeo]|termin|valid|deploy|qa\b/i.test(q1.toLowerCase()) && q1.length < 80) {
+    antipatterns.push('<strong>Falta referencia a historia o entregable específico.</strong> Un standup útil menciona qué historia avanzó, no «el dashboard» o «el proyecto» en abstracto.');
+  }
+
+  // Anti-patrón 3: Sin compromiso medible en pregunta 2
+  if (!/meta|para\s+(hoy|mañana|cierre|el|qa)|terminar|cerr[oa]r|funcional|cierre\s+del\s+(d[íi]a|sprint)/i.test(q2.toLowerCase())) {
+    antipatterns.push('<strong>Sin compromiso medible para hoy.</strong> «Voy a seguir avanzando» no es compromiso — es continuación pasiva. Di qué historia específica vas a cerrar y cuándo.');
+  } else {
+    wins.push('Compromiso de día con meta medible.');
+  }
+
+  // Anti-patrón 4: Sin bloqueadores cuando claramente debería haberlos (P3 vacía sin "sin bloqueadores")
+  if (q3.length === 0) {
+    antipatterns.push('<strong>Pregunta 3 sin responder.</strong> Si no hay bloqueadores, dilo explícitamente: «sin bloqueadores». Dejar la pregunta vacía sugiere que se omitió, no que no hay.');
+  } else if (q3.length > 0 && !/sin\s+bloque|no\s+(tengo|hay)\s+bloqu|nada\s+me\s+bloque/i.test(q3.toLowerCase())) {
+    // Tiene bloqueador real declarado
+    if (/necesito|requiero|valid|aprob|depend|esper/i.test(q3.toLowerCase())) {
+      wins.push('Bloqueador declarado con acción específica esperada de otro stakeholder.');
+    }
+  } else {
+    wins.push('Declaración explícita de «sin bloqueadores».');
+  }
+
+  // Anti-patrón 5: Soluciones técnicas en el standup
+  if (/voy a hacer (un join|un merge|una unión|un dax|una medida|una columna calculada).*?(que|porque|para que).{30,}/i.test(q2)) {
+    antipatterns.push('<strong>Discusión técnica detallada en el standup.</strong> El cómo se hace una cosa va a otra reunión. El standup dice qué historia avanzas, no la implementación técnica detallada.');
+  }
+
+  let detail = '';
+  if (wins.length > 0) detail += '<ul style="margin-top:10px; margin-left:18px;">' + wins.map(w => `<li style="color: var(--green-deep);">✓ ${w}</li>`).join('') + '</ul>';
+  if (antipatterns.length > 0) detail += '<ul style="margin-top:10px; margin-left:18px;">' + antipatterns.map(a => `<li style="color: var(--red-dk);">✗ ${a}</li>`).join('') + '</ul>';
+
+  if (antipatterns.length === 0) {
+    fb.classList.add('success');
+    fb.innerHTML = `<strong>✓ Daily Standup impecable.</strong> Tu intervención cumple los criterios de un standup útil: respuestas concretas, compromiso medible, gestión clara de bloqueadores. Esta es la calidad de comunicación que sostiene equipos ágiles de alto rendimiento.` + detail;
+  } else if (antipatterns.length <= 2) {
+    fb.classList.add('info');
+    fb.innerHTML = `<strong>Standup mejorable (${antipatterns.length} anti-patrón(es) detectado(s)).</strong> Las observaciones abajo son ajustes específicos para hacer tu standup más útil para el equipo.` + detail;
+  } else {
+    fb.classList.add('warning');
+    fb.innerHTML = `<strong>Standup poco útil para el equipo (${antipatterns.length} anti-patrones).</strong> Carga el ejemplo bueno para ver la diferencia y reformula. Recuerda: el standup es sincronización entre pares, no reporte al manager ni discusión técnica.` + detail;
+  }
+}
+</script>
+
+</body>
+</html>
